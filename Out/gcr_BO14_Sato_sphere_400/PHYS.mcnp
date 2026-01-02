@@ -1,0 +1,46 @@
+c 
+c PHYS:N  1.0000000E+008 5j 1  0.0000000E+000 $ Turn on light recoil and use models only ; Note: cannot use, neutron energy sets max energy of problem
+PHYS:N  1.0000000E+008 5j 1  0.0000000E+000 $ Turn on light recoil and use models only
+PHYS:H  1.0000000E+008 j  1.0000000E+000 3j 1 $ Turn on light recoil and use models only
+PHYS:D  2.0000000E+008
+PHYS:T  3.0000000E+008
+PHYS:S  3.0000000E+008
+PHYS:A  4.0000000E+008
+PHYS:#  1.0000000E+008
+PHYS:G  1.0000000E+008 $ anti-neutrons
+PHYS:Q  1.0000000E+008 $ anti-protons
+PHYS:E  1.0000000E+005        $ e-
+c PHYS:F  1.0000000E+005        $ e+ ; can only differentiate e+ in an F1 tally
+PHYS:P  1.0000000E+008 2j -1  $ Turn on photoneutrons
+PHYS:|  1.0000000E+008 $ mu-
+PHYS:!  1.0000000E+008 $ mu+
+PHYS:Z  1.0000000E+008 $ pi0
+PHYS:/  1.0000000E+008 $ pi+
+PHYS:*  1.0000000E+008 $ pi-
+PHYS:%  1.0000000E+008 $ k0 short
+PHYS:^  1.0000000E+008 $ k0 long
+PHYS:K  1.0000000E+008 $ k+
+PHYS:?  1.0000000E+008 $ k-
+c 
+CUT:N j  0.0000000E+000
+CUT:H j  1.0000000E-002
+CUT:D j  1.0000000E-002
+CUT:T j  1.0000000E-002
+CUT:S j  1.0000000E-002
+CUT:A j  1.0000000E-002
+CUT:# j  1.0000000E-002
+CUT:Q j  0.0000000E+000
+CUT:G j  1.0000000E-002
+CUT:E j  1.0000000E-002
+c CUT:F j  1.0000000E-002
+CUT:P j  1.0000000E-002
+CUT:| j  1.0000000E-002
+CUT:! j  1.0000000E-002
+CUT:Z j  1.0000000E-002
+CUT:/ j  1.0000000E-002
+CUT:* j  1.0000000E-002
+CUT:% j  1.0000000E-002
+CUT:^ j  1.0000000E-002
+CUT:K j  1.0000000E-002
+CUT:? j  1.0000000E-002
+c 
