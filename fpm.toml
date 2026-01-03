@@ -3,7 +3,7 @@ version = "0.0.1"
 license = "FREE"
 author = ["Robert Singleterry"]
 maintainer = "robert.c.singleterry@gmail.com"
-copyright = "2024 Robert Singleterry"
+copyright = "2026 Robert Singleterry"
 
 [[executable]]
 name = "oltaris2mcnp"
@@ -11,9 +11,9 @@ source-dir = "app"
 main = "oltaris2mcnp.f90"
 
 [dependencies]
-kind_parameters  = { git = "git@gitlab.larc.nasa.gov:singleterry/kind_parameters.git"  }
-cla              = { git = "git@gitlab.larc.nasa.gov:singleterry/cla.git"              }
-excel_write_data = { git = "git@gitlab.larc.nasa.gov:singleterry/excel_write_data.git" }
-interpolation    = { git = "git@gitlab.larc.nasa.gov:singleterry/interpolation.git"    }
-integration      = { git = "git@gitlab.larc.nasa.gov:singleterry/integration.git"      }
-strings          = { git = "git@gitlab.larc.nasa.gov:singleterry/strings.git"          }
+kind_parameters  = { git = "git@gitlab.com:robert.singleterry-group/kind_parameters.git"  }
+cla              = { git = "git@gitlab.com:robert.singleterry-group/cla.git"              }
+excel_write_data = { git = "git@gitlab.com:robert.singleterry-group/excel_write_data.git" }
+interpolation    = { git = "git@gitlab.com:robert.singleterry-group/interpolation.git"    }
+integration      = { git = "git@gitlab.com:robert.singleterry-group/integration.git"      }
+strings          = { git = "git@gitlab.com:robert.singleterry-group/strings.git"          }
