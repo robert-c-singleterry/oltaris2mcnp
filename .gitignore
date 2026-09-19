@@ -2,5 +2,5 @@ build*.log
 run*.log
 install*.log
 pull*.log
-lst/*
-yaml/*
+lst*/*
+yaml*/*
