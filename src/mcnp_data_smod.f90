@@ -130,7 +130,7 @@ Contains
     Use interpolation_data_mod
 !
     Integer(KIND=ikind)                         :: i, j, IOR=2_ikind
-    Real(KIND=rkind), Allocatable, Dimension(:) :: X, Y
+    Real(KIND=rkind), Allocatable, Dimension(:) :: X, F
     Logical                                     :: debug = .false.
     Type ( Interpolation_Data )                 :: ID
 !
@@ -140,20 +140,22 @@ Contains
     Allocate ( MD%logF(MD%MAXPTS,ILD%num_iso) )
     MD%logF = 0.0_rkind
 !
-    Call ID%set_Algorithm ( ID%Lagrange )
-    Call ID%set_order ( IOR )
-    Allocate ( X(OD%IIE:OD%IE), Y(OD%IIE:OD%IE) )
+    Allocate ( X(OD%IIE:OD%IE), F(OD%IIE:OD%IE) )
     Do j = 1, ILD%num_iso
        X = OD%logE(:,ILD%AZ(j))
-       Y = OD%logF(:,ILD%AZ(j))
-       Call ID%set_function ( X, Y )
+       F = OD%logF(:,ILD%AZ(j))
+       If ( .not. ID%set_algorithm ( ID%Lagrange )  .or.  .not. ID%set_function ( X, F )  .or.  .not. ID%set_order ( IOR ) ) Then
+          Error Stop "MCNP_Flux: set_algorithm, set_function, or set_order for interpolation failed"
+       End If
        Do i = 1, MD%PTS(j)
-          MD%logF(i,j) = ID%Lagrange_Interpolate ( MD%logE(i,j) )
+          MD%logF(i,j) = ID%Interpolate ( MD%logE(i,j) )
           MD%F(i,j) = 10.0_rkind ** MD%logF(i,j)
        End Do
-       Call ID%clear ( )
+       If ( .not. ID%reset ( ) ) Then
+          Error Stop "MCNP_Flux: interpolation reset failed"
+       End If
     End Do
-    Deallocate ( X, Y )
+    Deallocate ( X, F )
 !
     If ( debug ) Then
        Write (*,'(a,1pe14.7)') 'Crude Integral: ', sum(MD%F*MD%DE)
