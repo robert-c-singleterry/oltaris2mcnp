@@ -144,7 +144,7 @@ Contains
     Do j = 1, ILD%num_iso
        X = OD%logE(:,ILD%AZ(j))
        F = OD%logF(:,ILD%AZ(j))
-       If ( .not. ID%set_algorithm ( ID%Lagrange )  .or.  .not. ID%set_function ( X, F )  .or.  .not. ID%set_order ( IOR ) ) Then
+       If ( .not. ID%set_Algorithm_Lagrange()  .or.  .not. ID%set_Function ( X, F )  .or.  .not. ID%set_Order ( IOR ) ) Then
           Error Stop "MCNP_Flux: set_algorithm, set_function, or set_order for interpolation failed"
        End If
        Do i = 1, MD%PTS(j)
