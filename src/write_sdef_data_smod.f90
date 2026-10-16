@@ -15,6 +15,7 @@ Contains
     Integer(KIND=ikind)                         :: i, j, err
     Real(KIND=rkind)                            :: MEmax, MEmin, dum(1), sum
     Real(KIND=rkind), Allocatable, Dimension(:) :: X, Y
+    Character(LEN=1024)                         :: Method
     Logical                                     :: Quite=.true.
     Type ( Integration_Data )                   :: ID
 !
@@ -55,7 +56,8 @@ Contains
 ! Integrate Source
 !****************************************************************************************************
 !
-    Allocate ( SD%TMP(ILD%num_iso,ID%Method_XY_First:ID%Method_XY_Last), SD%WGT(ID%Method_XY_First:ID%Method_XY_Last) )
+    Allocate ( SD%TMP(ILD%num_iso,ID%get_First_Table_Method():ID%get_Last_Table_Method()) )
+    Allocate ( SD%WGT(            ID%get_First_Table_Method():ID%get_Last_Table_Method()) )
 !
 !****************************************************************************************************
 ! Go Through all integration algorithms
@@ -64,7 +66,7 @@ Contains
 !
     Write (*,*)
 !
-    Do i = ID%Method_XY_First, ID%Method_XY_Last
+    Do i = ID%get_First_Table_Method(), ID%get_Last_Table_Method()
        Call ID%set_Method ( i )
        SD%WGT(i) = 0.0_rkind
        Do j = 1, ILD%num_iso
@@ -78,9 +80,9 @@ Contains
           End If
        End Do
        If ( SD%WGT(i) .lt. 0.0_rkind ) Then
-          Write (*,'(a,a)') 'Integration calculation failed for ', trim(ID%CMethods(i))
+          Write (*,'(a,a)') 'Integration calculation failed for ', trim(ID%Convert_Method_2_Name(i))
        Else
-          Write (*,'(a,1pe14.7,2a)') 'WGT = ', SD%WGT(i), ' for ', trim(ID%CMethods(i))
+          Write (*,'(a,1pe14.7,2a)') 'WGT = ', SD%WGT(i), ' for ', trim(ID%Convert_Method_2_Name(i))
        End If
     End Do
 !
@@ -88,8 +90,8 @@ Contains
 ! Choose the trapazoid rule
 !****************************************************************************************************
 !
-    SD%INDX = ID%Trap
-    Write (*,'(/,a,1pe14.7,2a)') 'WGT (no SA)   = ', SD%WGT(SD%INDX), ' using ', trim(ID%CMethods(SD%INDX))
+    SD%INDX = ID%get_Trapezoid()
+    Write (*,'(/,a,1pe14.7,2a)') 'WGT (no SA)   = ', SD%WGT(SD%INDX), ' using ', trim(ID%Convert_Method_2_Name(SD%INDX))
 !
 !****************************************************************************************************
 ! PDF check
@@ -175,11 +177,11 @@ Contains
        End If
     End If
     Write ( unit=LU, fmt=600 )
-    Do i = ID%Method_XY_First, ID%Method_XY_Last
+    Do i = ID%get_First_Table_Method(), ID%get_Last_Table_Method()
        If ( SD%WGT(i) .gt. 0.0_rkind ) Then
-          Write ( unit=LU, fmt='(A,1pe15.7e3,2A)' ) 'c WGT  = ', SD%WGT(i), ' using ', trim(ID%CMethods(i))
+          Write ( unit=LU, fmt='(A,1pe15.7e3,2A)' ) 'c WGT  = ', SD%WGT(i), ' using ', trim(ID%Convert_Method_2_Name(i))
        Else
-          Write ( unit=LU, fmt='(A,A)' ) 'c Integration failed using ', trim(ID%CMethods(i))
+          Write ( unit=LU, fmt='(A,A)' ) 'c Integration failed using ', trim(ID%Convert_Method_2_Name(i))
        End If
     End Do
     Write ( unit=LU, fmt=600 )
