@@ -4,3 +4,4 @@ install*.log
 pull*.log
 lst*/*
 yaml*/*
+optrpt*/*
